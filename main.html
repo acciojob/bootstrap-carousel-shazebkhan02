@@ -5,7 +5,7 @@
 </head>
 <body>
     <!-- Write your code here -->
-	<div id="myCarousel" class="carousel slide" data-ride="carousel">
+	<div id="myCarousel" class="carousel slide" data-interval="false">
         <div class="carousel-inner">
             <div class="item first-slide">
                 <img src="https://picsum.photos/id/1015/1200/500" alt="First slide">
@@ -28,14 +28,36 @@
             </div>
         </div>
 
-        <a class="left carousel-control" href="#myCarousel" role="button" data-slide="prev">
+        <a href="#" class="left carousel-control" role="button">
             <span class="glyphicon glyphicon-chevron-left"></span>
         </a>
 
-        <a class="right carousel-control" href="#myCarousel" role="button" data-slide="next">
+        <a href="#" class="right carousel-control" role="button">
             <span class="glyphicon glyphicon-chevron-right"></span>
         </a>
     </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $("#myCarousel").carousel({
+                interval: false,
+                wrap: true
+            });
+
+            $(".left").click(function (event) {
+                event.preventDefault();
+                $("#myCarousel").carousel("prev");
+            });
+
+            $(".right").click(function (event) {
+                event.preventDefault();
+                $("#myCarousel").carousel("next");
+            });
+        });
+    </script>
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
